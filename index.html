@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Free online file converter - Convert images, PDFs, and files without any API. 100% client-side processing.">
+    <title>FileForge - Free Online File Converter</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="dark">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">FileForge</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#tools" class="nav-link">Tools</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+
+            <div class="theme-toggle" id="themeToggle">
+                <div class="toggle-track">
+                    <div class="toggle-thumb">
+                        <span class="icon sun">☀️</span>
+                        <span class="icon moon">🌙</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Transform Your Files</span>
+                    <br>Instantly & Securely
+                </h1>
+                <p class="hero-subtitle">
+                    100% client-side file conversion. No uploads, no servers, no privacy concerns.
+                    <br>All processing happens right in your browser.
+                </p>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput"
+                        placeholder="Search for a tool... (e.g., JPG to PNG)">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Background -->
+        <div class="hero-bg">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools-section" id="tools">
+        <div class="container">
+            <h2 class="section-title">Conversion Tools</h2>
+
+            <!-- Image Tools -->
+            <div class="tool-category">
+                <h3 class="category-title">
+                    <span class="category-icon">🖼️</span>
+                    Image Conversion
+                </h3>
+                <div class="tools-grid" id="imageTools">
+                    <!-- Tool cards will be dynamically inserted -->
+                </div>
+            </div>
+
+            <!-- PDF Tools -->
+            <div class="tool-category">
+                <h3 class="category-title">
+                    <span class="category-icon">📄</span>
+                    PDF Tools
+                </h3>
+                <div class="tools-grid" id="pdfTools">
+                    <!-- Tool cards will be dynamically inserted -->
+                </div>
+            </div>
+
+            <!-- File Tools -->
+            <div class="tool-category">
+                <h3 class="category-title">
+                    <span class="category-icon">📦</span>
+                    File Operations
+                </h3>
+                <div class="tools-grid" id="fileTools">
+                    <!-- Tool cards will be dynamically inserted -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Converter Modal -->
+    <div class="modal" id="converterModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">File Converter</h2>
+                <p class="modal-subtitle" id="modalSubtitle">Upload your file to get started</p>
+            </div>
+
+            <div class="modal-body">
+                <!-- File Upload Zone -->
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="fileInput" class="file-input" multiple>
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <p class="upload-text">Drag & drop files here</p>
+                        <p class="upload-subtext">or click to browse</p>
+                    </div>
+                </div>
+
+                <!-- File Preview -->
+                <div class="file-preview hidden" id="filePreview">
+                    <div class="preview-header">
+                        <h4>Selected Files</h4>
+                        <button class="btn-clear" id="clearFiles">Clear All</button>
+                    </div>
+                    <div class="preview-list" id="previewList"></div>
+                </div>
+
+                <!-- Conversion Options -->
+                <div class="conversion-options hidden" id="conversionOptions">
+                    <!-- Options will be dynamically inserted based on tool -->
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container hidden" id="progressContainer">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Processing...</p>
+                </div>
+
+                <!-- Convert Button -->
+                <button class="btn-convert hidden" id="convertBtn">
+                    <span class="btn-text">Convert Now</span>
+                    <span class="btn-ripple"></span>
+                </button>
+
+                <!-- Download Section -->
+                <div class="download-section hidden" id="downloadSection">
+                    <div class="success-icon">✓</div>
+                    <p class="success-text">Conversion Complete!</p>
+                    <button class="btn-download" id="downloadBtn">Download File</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-header">
+                        <div class="profile-avatar">
+                            <span class="avatar-text">AR</span>
+                        </div>
+                        <div class="profile-info">
+                            <h3 class="profile-name">Ashwani Rai</h3>
+                            <p class="profile-title">Full Stack Developer & UI/UX Enthusiast</p>
+                        </div>
+                    </div>
+
+                    <div class="about-body">
+                        <p class="about-text">
+                            Hi! I'm Ashwani Rai, a passionate developer who loves creating beautiful, functional, and
+                            privacy-focused web applications.
+                            FileForge is one of my projects dedicated to providing users with powerful file conversion
+                            tools that work entirely in the browser.
+                        </p>
+
+                        <p class="about-text">
+                            I believe in building applications that respect user privacy. That's why FileForge processes
+                            everything client-side -
+                            your files never leave your device, and no data is ever uploaded to any server. This project
+                            showcases my commitment
+                            to modern web technologies, clean code, and exceptional user experience.
+                        </p>
+
+                        <div class="skills-section">
+                            <h4 class="skills-title">Technologies Used in This Project</h4>
+                            <div class="skills-grid">
+                                <span class="skill-tag">HTML5</span>
+                                <span class="skill-tag">CSS3</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">Canvas API</span>
+                                <span class="skill-tag">FileReader API</span>
+                                <span class="skill-tag">Blob API</span>
+                                <span class="skill-tag">jsPDF</span>
+                                <span class="skill-tag">JSZip</span>
+                                <span class="skill-tag">html2canvas</span>
+                            </div>
+                        </div>
+
+                        <div class="features-highlight">
+                            <h4 class="features-title">What Makes FileForge Special</h4>
+                            <ul class="features-list">
+                                <li>✅ <strong>100% Privacy:</strong> All processing happens in your browser</li>
+                                <li>✅ <strong>No Uploads:</strong> Your files never leave your device</li>
+                                <li>✅ <strong>Free Forever:</strong> No subscriptions, no hidden costs</li>
+                                <li>✅ <strong>Open Source:</strong> Transparent and trustworthy</li>
+                                <li>✅ <strong>Modern UI:</strong> Beautiful glassmorphism design</li>
+                                <li>✅ <strong>Fast & Efficient:</strong> Optimized for performance</li>
+                            </ul>
+                        </div>
+
+                        <div class="connect-section">
+                            <h4 class="connect-title">Connect With Me</h4>
+                            <p class="connect-text">
+                                I'm always excited to connect with fellow developers and users. Feel free to reach out
+                                if you have
+                                questions, suggestions, or just want to say hi!
+                            </p>
+                            <div class="social-links">
+                                <a href="https://github.com/ashurai1" target="_blank" class="social-link"
+                                    title="GitHub">
+                                    <span class="social-icon">🔗</span>
+                                    <span class="social-label">GitHub</span>
+                                </a>
+                                <a href="mailto:raishwani151104@gmail.com" class="social-link" title="Email">
+                                    <span class="social-icon">📧</span>
+                                    <span class="social-label">Email</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="mission-statement">
+                            <blockquote class="mission-quote">
+                                "Building tools that empower users while respecting their privacy and freedom."
+                            </blockquote>
+                            <p class="mission-author">— Ashwani Rai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                Built with ❤️ by <strong>Ashwani Rai</strong> | 100% Client-Side Processing
+            </p>
+            <p class="footer-copyright">© 2025 Ashwani Rai. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- Scripts -->
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/converter-image.js"></script>
+    <script src="scripts/converter-pdf.js"></script>
+    <script src="scripts/converter-zip.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
